@@ -1,0 +1,35 @@
+# Protein Sequence Analysis
+# Datheon Computational Bioinformatics Internship
+# Sample protein sequence
+protein = "MATTDRKGLPMLMLK"
+# Calculate protein length
+length = len(protein)
+# Count amino acids
+amino_acids = {}
+for amino_acid in protein:
+    if amino_acid in amino_acids:
+        amino_acids[amino_acid] += 1
+    else:
+        amino_acids[amino_acid] = 1
+# Average amino acid residue masses (Daltons)
+mass = {
+    "A": 71.08, "R": 156.19, "N": 114.10,
+    "D": 115.09, "C": 103.14, "Q": 128.13,
+    "E": 129.12, "G": 57.05, "H": 137.14,
+    "I": 113.16, "L": 113.16, "K": 128.17,
+    "M": 131.19, "F": 147.18, "P": 97.12,
+    "S": 87.08, "T": 101.11, "W": 186.21,
+    "Y": 163.18, "V": 99.13
+}
+# Calculate approximate molecular weight
+molecular_weight = sum(mass[aa] for aa in protein) + 18.015
+# Display results
+print("PROTEIN SEQUENCE ANALYSIS")
+print("-------------------------")
+print("Protein Sequence:", protein)
+print("Protein Length:", length)
+print("\nAmino Acid Composition:")
+for amino_acid, count in sorted(amino_acids.items()):
+    print(amino_acid, ":", count)
+print("\nApproximate Molecular Weight:",
+      round(molecular_weight, 2), "Da")
